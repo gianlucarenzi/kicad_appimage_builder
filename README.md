@@ -164,7 +164,8 @@ KICAD_DEBUG=1 ./output/KiCad-5.1.12-<versione>-<architettura>.AppImage
 4. **Directory KiCad host-side**: `KICAD_SYMBOL_DIR`, `KICAD_TEMPLATE_DIR`, `KISYSMOD` e `KISYS3DMOD` vengono esportate dall'`AppRun` verso i path bundled nell'AppImage
 5. **Temi GTK incompatibili**: il launcher forza `Adwaita` di default per evitare file selector e liste illeggibili con alcuni temi host
 6. **Modelli 3D non visualizzati**: KiCad 5 cerca i plugin 3D (VRML/STEP) solo nel percorso fisso di compilazione o in `~/.kicad/plugins/3d`; l'`AppRun` copia lì quelli bundled
-6. **Launcher read-only safe**: il wrapper KiCad viene riscritto in build, il cache pixbuf vive in `/tmp` e i moduli `gio` host vengono disabilitati per evitare crash/symbol mismatch
+7. **Altri KiCad nel sistema**: KiCad 5 cerca i plugin 3D anche in `/usr/lib/<multiarch>/kicad/plugins/3d`. Se lì ci sono i plugin di KiCad 9 (wx 3.2), il caricamento fallisce contro la glib bundled (`libwx_gtk3u_core-3.2.so.0: undefined symbol: g_string_free_and_steal`); `kicad-isolated.sh` nasconde quella cartella in un mount namespace (`unshare -rm`)
+8. **Launcher read-only safe**: il wrapper KiCad viene riscritto in build, il cache pixbuf vive in `/tmp` e i moduli `gio` host vengono disabilitati per evitare crash/symbol mismatch
 
 ### Compatibilità
 

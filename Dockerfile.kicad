@@ -160,8 +160,13 @@ RUN echo '#!/bin/bash' > $APP.AppDir/AppRun && \
     echo 'fi' >> $APP.AppDir/AppRun && \
     echo 'trap '\''rm -f "$GDK_PIXBUF_MODULE_FILE"'\'' EXIT' >> $APP.AppDir/AppRun && \
     echo '' >> $APP.AppDir/AppRun && \
-    echo 'exec "${HERE}/usr/bin/kicad.bin" "$@"' >> $APP.AppDir/AppRun && \
+    echo 'exec "${HERE}/usr/bin/kicad-isolated.sh" '\"$MULTIARCH\"' "${HERE}/usr/bin/kicad.bin" "$@"' >> $APP.AppDir/AppRun && \
     chmod +x $APP.AppDir/AppRun
+
+# Plugin 3D del sistema nascosti nel mount namespace (vedi kicad-isolated.sh)
+COPY kicad-isolated.sh $APP.AppDir/usr/bin/kicad-isolated.sh
+RUN chmod +x $APP.AppDir/usr/bin/kicad-isolated.sh && \
+    mkdir -p $APP.AppDir/usr/lib/$MULTIARCH/kicad/plugins/3d-empty
 
 # Genera AppImage (appimagetool dell'architettura: include il runtime giusto).
 # appimagetool riconosce in ARCH solo x86_64, arm e arm_aarch64: con un altro nome
